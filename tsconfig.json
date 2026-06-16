@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "lib": ["ES2022"],
+        "types": ["node", "vitest/globals"],
+        "strict": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "exactOptionalPropertyTypes": false,
+        "noUncheckedIndexedAccess": true,
+        "skipLibCheck": true,
+        "declaration": true,
+        "sourceMap": true,
+        "ignoreDeprecations": "6.0",
+        "outDir": "dist",
+        "rootDir": ".",
+        "tsBuildInfoFile": "tsconfig.tsbuildinfo"
+    },
+    "include": ["src/**/*.ts", "tsup.config.ts", "vitest.config.ts"]
+}

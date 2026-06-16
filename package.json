@@ -1,0 +1,43 @@
+{
+    "name": "telegram-pr-notifier",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "scripts": {
+        "dev": "tsx watch --env-file=.env --import @opentelemetry/instrumentation/hook.mjs src/index.ts",
+        "start": "node --env-file=.env --import @opentelemetry/instrumentation/hook.mjs --import ./dist/telemetry.js dist/index.js",
+        "build": "tsup && tsc --noEmit -p tsconfig.json",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "test": "vitest --run",
+        "lint": "biome check .",
+        "lint:fix": "biome check --write .",
+        "clean": "rm -rf dist coverage tsconfig.tsbuildinfo"
+    },
+    "dependencies": {
+        "@cleverbrush/env": "^4.3.1",
+        "@cleverbrush/log": "^4.3.1",
+        "@cleverbrush/otel": "^4.3.1",
+        "@cleverbrush/schema": "^4.3.1",
+        "@cleverbrush/server": "^4.3.1",
+        "@opentelemetry/api": "^1.9.0",
+        "@opentelemetry/instrumentation": "0.215.0",
+        "@opentelemetry/instrumentation-http": "0.215.0",
+        "@opentelemetry/instrumentation-runtime-node": "0.28.0",
+        "@opentelemetry/instrumentation-undici": "0.25.0",
+        "node-telegram-bot-api": "^0.66.0"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.4.9",
+        "@types/node": "22.15.3",
+        "@types/node-telegram-bot-api": "^0.64.7",
+        "tsup": "8.5.1",
+        "tsx": "4.21.0",
+        "typescript": "6.0.3",
+        "vitest": "4.1.2"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}
